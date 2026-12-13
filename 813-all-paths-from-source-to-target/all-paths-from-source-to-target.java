@@ -22,8 +22,8 @@ class Solution {
         }
 
         for (int i = 0; i < n; i++) {
-            for (int nei : graph[i]) {
-                adj.get(i).add(nei);
+            for (int ele : graph[i]) {
+                adj.get(i).add(ele);
             }
         }
 
