@@ -1,55 +1,68 @@
 class Solution {
+    public class Pair {
+        int row;
+        int col;
+
+        Pair(int row, int col) {
+            this.row = row;
+            this.col = col;
+        }
+    }
 
     public int[][] updateMatrix(int[][] mat) {
-
         int m = mat.length;
         int n = mat[0].length;
 
-        int[][] dp = new int[m][n];
+        Queue<Pair> q = new LinkedList<>();
 
-        int INF = 100000;
+        int[][] adj = new int[m][n];
 
-        // Initialize DP
         for (int i = 0; i < m; i++) {
             for (int j = 0; j < n; j++) {
-
-                if (mat[i][j] == 0)
-                    dp[i][j] = 0;
-                else
-                    dp[i][j] = INF;
+                adj[i][j] = -1;
             }
         }
 
-        // First Pass (Top & Left)
         for (int i = 0; i < m; i++) {
             for (int j = 0; j < n; j++) {
-
-                if (mat[i][j] == 1) {
-
-                    if (i > 0)
-                        dp[i][j] = Math.min(dp[i][j], dp[i - 1][j] + 1);
-
-                    if (j > 0)
-                        dp[i][j] = Math.min(dp[i][j], dp[i][j - 1] + 1);
+                if (mat[i][j] == 0) {
+                    q.add(new Pair(i, j));
+                    adj[i][j] = 0;
                 }
             }
         }
 
-        // Second Pass (Bottom & Right)
-        for (int i = m - 1; i >= 0; i--) {
-            for (int j = n - 1; j >= 0; j--) {
+        while (q.size() > 0) {
+            Pair front = q.remove();
 
-                if (mat[i][j] == 1) {
+            int r = front.row;
+            int c = front.col;
 
-                    if (i < m - 1)
-                        dp[i][j] = Math.min(dp[i][j], dp[i + 1][j] + 1);
+            // Upper
+            if (r > 0 && adj[r - 1][c] == -1) {
+                adj[r - 1][c] = adj[r][c] + 1;
+                q.add(new Pair(r - 1, c));
+            }
 
-                    if (j < n - 1)
-                        dp[i][j] = Math.min(dp[i][j], dp[i][j + 1] + 1);
-                }
+            // Bottom
+            if (r < m - 1 && adj[r + 1][c] == -1) {
+                adj[r + 1][c] = adj[r][c] + 1;
+                q.add(new Pair(r + 1, c));
+            }
+
+            // Left
+            if (c > 0 && adj[r][c - 1] == -1) {
+                adj[r][c - 1] = adj[r][c] + 1;
+                q.add(new Pair(r, c - 1));
+            }
+
+            // Right
+            if (c < n - 1 && adj[r][c + 1] == -1) {
+                adj[r][c + 1] = adj[r][c] + 1;
+                q.add(new Pair(r, c + 1));
             }
         }
 
-        return dp;
+        return adj;
     }
 }
