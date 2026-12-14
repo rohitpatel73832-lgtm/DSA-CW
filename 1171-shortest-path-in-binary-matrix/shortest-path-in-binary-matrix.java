@@ -3,92 +3,86 @@ class Solution {
     public class Pair {
         int row;
         int col;
-        int steps;
+        int dist;
 
-        Pair(int row, int col, int steps) {
+        Pair(int row, int col, int dist) {
             this.row = row;
             this.col = col;
-            this.steps = steps;
+            this.dist = dist;
         }
     }
 
     public int shortestPathBinaryMatrix(int[][] grid) {
 
-        int n = grid.length;
+        int m = grid.length;
+        int n = grid[0].length;
 
-        if (grid[0][0] == 1 || grid[n - 1][n - 1] == 1) {
+        if (grid[0][0] == 1 || grid[m - 1][n - 1] == 1)
             return -1;
-        }
-
-        boolean[][] vis = new boolean[n][n];
 
         Queue<Pair> q = new LinkedList<>();
+        boolean[][] vis = new boolean[m][n];
 
         q.add(new Pair(0, 0, 1));
         vis[0][0] = true;
 
         while (!q.isEmpty()) {
 
-            Pair curr = q.remove();
+            Pair top = q.remove();
 
-            int r = curr.row;
-            int c = curr.col;
-            int steps = curr.steps;
+            int r = top.row;
+            int c = top.col;
+            int d = top.dist;
 
-            if (r == n - 1 && c == n - 1) {
-                return steps;
-            }
+            if (r == m - 1 && c == n - 1)
+                return d;
 
             // Up
-            if (r - 1 >= 0 && !vis[r - 1][c] && grid[r - 1][c] == 0) {
+            if (r > 0 && grid[r - 1][c] == 0 && !vis[r - 1][c]) {
                 vis[r - 1][c] = true;
-                q.add(new Pair(r - 1, c, steps + 1));
+                q.add(new Pair(r - 1, c, d + 1));
             }
 
             // Down
-            if (r + 1 < n && !vis[r + 1][c] && grid[r + 1][c] == 0) {
+            if (r + 1 < m && grid[r + 1][c] == 0 && !vis[r + 1][c]) {
                 vis[r + 1][c] = true;
-                q.add(new Pair(r + 1, c, steps + 1));
+                q.add(new Pair(r + 1, c, d + 1));
             }
 
             // Left
-            if (c - 1 >= 0 && !vis[r][c - 1] && grid[r][c - 1] == 0) {
+            if (c > 0 && grid[r][c - 1] == 0 && !vis[r][c - 1]) {
                 vis[r][c - 1] = true;
-                q.add(new Pair(r, c - 1, steps + 1));
+                q.add(new Pair(r, c - 1, d + 1));
             }
 
             // Right
-            if (c + 1 < n && !vis[r][c + 1] && grid[r][c + 1] == 0) {
+            if (c + 1 < n && grid[r][c + 1] == 0 && !vis[r][c + 1]) {
                 vis[r][c + 1] = true;
-                q.add(new Pair(r, c + 1, steps + 1));
+                q.add(new Pair(r, c + 1, d + 1));
             }
 
-            // Top Left
-            if (r - 1 >= 0 && c - 1 >= 0 &&
-                !vis[r - 1][c - 1] && grid[r - 1][c - 1] == 0) {
+            // Upper Left
+            if (r > 0 && c > 0 && grid[r - 1][c - 1] == 0 && !vis[r - 1][c - 1]) {
                 vis[r - 1][c - 1] = true;
-                q.add(new Pair(r - 1, c - 1, steps + 1));
+                q.add(new Pair(r - 1, c - 1, d + 1));
             }
 
-            // Top Right
-            if (r - 1 >= 0 && c + 1 < n &&
-                !vis[r - 1][c + 1] && grid[r - 1][c + 1] == 0) {
+            // Upper Right
+            if (r > 0 && c + 1 < n && grid[r - 1][c + 1] == 0 && !vis[r - 1][c + 1]) {
                 vis[r - 1][c + 1] = true;
-                q.add(new Pair(r - 1, c + 1, steps + 1));
+                q.add(new Pair(r - 1, c + 1, d + 1));
             }
 
-            // Bottom Left
-            if (r + 1 < n && c - 1 >= 0 &&
-                !vis[r + 1][c - 1] && grid[r + 1][c - 1] == 0) {
+            // Lower Left
+            if (r + 1 < m && c > 0 && grid[r + 1][c - 1] == 0 && !vis[r + 1][c - 1]) {
                 vis[r + 1][c - 1] = true;
-                q.add(new Pair(r + 1, c - 1, steps + 1));
+                q.add(new Pair(r + 1, c - 1, d + 1));
             }
 
-            // Bottom Right
-            if (r + 1 < n && c + 1 < n &&
-                !vis[r + 1][c + 1] && grid[r + 1][c + 1] == 0) {
+            // Lower Right
+            if (r + 1 < m && c + 1 < n && grid[r + 1][c + 1] == 0 && !vis[r + 1][c + 1]) {
                 vis[r + 1][c + 1] = true;
-                q.add(new Pair(r + 1, c + 1, steps + 1));
+                q.add(new Pair(r + 1, c + 1, d + 1));
             }
         }
 
