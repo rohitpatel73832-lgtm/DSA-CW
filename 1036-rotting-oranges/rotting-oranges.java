@@ -1,91 +1,75 @@
 class Solution {
-
-    public class Pair {
+    public class Pair{
         int row;
         int col;
 
-        Pair(int row, int col) {
-            this.row = row;
-            this.col = col;
+        Pair(int row, int col){
+            this.row=row;
+            this.col=col;
         }
     }
+    public int orangesRotting(int[][] grid) {
+        int m=grid.length;
+        int n=grid[0].length;
 
-    public int bfs(Queue<Pair> q, int[][] grid) {
+       // boolean[][] vis= new boolean[m][n];
+        Queue<Pair> q= new LinkedList<>();
 
-        int m = grid.length;
-        int n = grid[0].length;
-
-        int count = 0;
-
-        while (q.size() > 0) {
-
-            int size = q.size();
-
-            while (size-- > 0) {
-
-                Pair front = q.remove();
-
-                int rw = front.row;
-                int cl = front.col;
-
-                // up
-                if (rw - 1 >= 0 && grid[rw - 1][cl] == 1) {
-                    grid[rw - 1][cl] = 2;
-                    q.add(new Pair(rw - 1, cl));
-                }
-
-                // bottom
-                if (rw + 1 < m && grid[rw + 1][cl] == 1) {
-                    grid[rw + 1][cl] = 2;
-                    q.add(new Pair(rw + 1, cl));
-                }
-
-                // left
-                if (cl - 1 >= 0 && grid[rw][cl - 1] == 1) {
-                    grid[rw][cl - 1] = 2;
-                    q.add(new Pair(rw, cl - 1));
-                }
-
-                // right
-                if (cl + 1 < n && grid[rw][cl + 1] == 1) {
-                    grid[rw][cl + 1] = 2;
-                    q.add(new Pair(rw, cl + 1));
+        for(int i=0; i<m; i++){
+            for(int j=0; j<n; j++){
+                if(grid[i][j]==2){
+                    q.add(new Pair(i,j));
+                    //vis[i][j]=true;
                 }
             }
+        }
+
+        int count=0;
+        while(q.size()>0){
+
+            int  s=q.size();
+
+            while(s-->0){
+            Pair front= q.remove();
+
+            int r=front.row;
+            int c=front.col;
+
+            //upper
+            if(r>0 && grid[r-1][c]==1 ){
+                q.add(new Pair(r-1,c));
+                //vis[r-1][c]=true;
+                grid[r-1][c]=2;
+            }
+
+            //lower
+            if(r<m-1 && grid[r+1][c]==1 ){
+                q.add(new Pair(r+1,c));
+                //vis[r+1][c]=true;
+                grid[r+1][c]=2;
+            }
+
+            //left
+            if(c>0 && grid[r][c-1]==1 ){
+                q.add(new Pair(r,c-1));
+                //vis[r][c-1]=true;
+                grid[r][c-1]=2;
+            }
+
+            //right
+            if(c<n-1 && grid[r][c+1]==1){
+                q.add(new Pair(r,c+1));
+                //vis[r][c+1]=true;
+                grid[r][c+1]=2;
+            }
+
+            }
+            
 
             if (q.size() > 0) {
                 count++;
             }
         }
-
-        return count;
-    }
-
-    public int orangesRotting(int[][] grid) {
-
-        int m = grid.length;
-        int n = grid[0].length;
-
-        Queue<Pair> q = new LinkedList<>();
-
-        int fresh = 0;
-
-        for (int i = 0; i < m; i++) {
-
-            for (int j = 0; j < n; j++) {
-
-                if (grid[i][j] == 2) {
-                    q.add(new Pair(i, j));
-                }
-
-                if (grid[i][j] == 1) {
-                    fresh++;
-                }
-            }
-        }
-
-        int time = bfs(q, grid);
-
         for (int i = 0; i < m; i++) {
 
             for (int j = 0; j < n; j++) {
@@ -96,6 +80,6 @@ class Solution {
             }
         }
 
-        return time;
+        return count;
     }
 }
