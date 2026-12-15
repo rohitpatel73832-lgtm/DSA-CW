@@ -14,14 +14,15 @@
  * }
  */
 class Solution {
-    // public int height(TreeNode root){
-    //     if(root==null) return 0;
-    //     return 1 + Math.max(height(root.left), height(root.right));
-    // }
-    public int maxDepth(TreeNode root) {
+    public int height(TreeNode root){
         if(root==null) return 0;
-        int left=maxDepth(root.left);
-        int right=maxDepth(root.right);
-        return 1+ Math.max(left,right);
+        return 1 + Math.max(height(root.left), height(root.right));
+    }
+    public int maxDepth(TreeNode root) {
+        // if(root==null) return 0;
+        // int left=maxDepth(root.left);
+        // int right=maxDepth(root.right);
+        // return 1+ Math.max(left,right);
+        return height(root);
     }
 }
