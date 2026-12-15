@@ -1,44 +1,37 @@
 
 class Solution {
-
-    public int height(TreeNode root){
-        if(root == null) return 0;
-
-        return 1 + Math.max(height(root.left),
-                             height(root.right));
-    }
-
-    public void traversal(TreeNode root,
-                           int n,
-                           double[] data){
-
-        if(root == null) return;
-
-        if(n == 1){
-            data[0] += root.val; // sum
-            data[1]++;           // count
-            return;
-        }
-
-        traversal(root.left, n - 1, data);
-        traversal(root.right, n - 1, data);
-    }
-
     public List<Double> averageOfLevels(TreeNode root) {
-
         List<Double> ans = new ArrayList<>();
 
-        int level = height(root);
+        if(root == null){
+            return ans;
+        }
 
-        for(int i = 1; i <= level; i++){
+        Queue<TreeNode> q = new LinkedList<>();
+        q.add(root);
 
-            double[] data = new double[2];
-            // data[0] = sum
-            // data[1] = count
+        while(q.size() > 0){
+            int n = q.size();
+            int size = n;
 
-            traversal(root, i, data);
+            double val = 0.0;
 
-            ans.add(data[0] / data[1]);
+            while(n-- > 0){
+                TreeNode front = q.remove();
+
+                val += front.val;
+
+                if(front.left != null){
+                    q.add(front.left);
+                }
+
+                if(front.right != null){
+                    q.add(front.right);
+                }
+            }
+
+            double avg = val / size;
+            ans.add(avg);
         }
 
         return ans;
