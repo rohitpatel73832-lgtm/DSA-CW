@@ -1,33 +1,48 @@
+
 class Solution {
-
-    public void helper(Node root) {
-
-        if (root == null)
-            return;
-
-        if (root.left == null || root.right == null)
-            return;
-
-        // Connect left child to right child
-        root.left.next = root.right;
-
-        // Connect right child to the next subtree
-        if (root.next != null) {
-            root.right.next = root.next.left;
-        }
-
-        helper(root.left);
-        helper(root.right);
-    }
-
     public Node connect(Node root) {
+        if(root == null) return null;
 
-        if (root == null)
-            return null;
+        Queue<Node> q = new LinkedList<>();
+        q.add(root);
 
-        root.next = null;
+        while(!q.isEmpty()) {
+            int size = q.size();
 
-        helper(root);
+            while(size-->0){
+                Node curr=q.remove();
+                if(size==0){
+                    curr.next=null;
+                    
+                }else{
+                    curr.next=q.peek();
+                }
+                
+                if(curr.left != null) {
+                    q.add(curr.left);
+                }
+                if(curr.right != null) {
+                    q.add(curr.right);
+                }
+                
+            }
+
+            // for(int i = 0; i < size; i++) {
+            //     Node curr = q.poll();
+
+            //     if(i < size - 1) {
+            //         curr.next = q.peek();
+            //     }
+
+            //     if(curr.left != null) {
+            //         q.add(curr.left);
+            //     }
+
+            //     if(curr.right != null) {
+            //         q.add(curr.right);
+            //     }
+            // }
+        }
 
         return root;
     }
