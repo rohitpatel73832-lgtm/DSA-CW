@@ -1,24 +1,18 @@
 class Solution {
-    public int helper(int start, int[] nums, int k) {
-        if (start >= nums.length) {
-            return 0;
-        }
-
-        int sum = 0;
-        int count = 0;
-
-        for (int i = start; i < nums.length; i++) {
-            sum += nums[i];
-
-            if (sum == k) {
-                count++;
-            }
-        }
-
-        return count + helper(start + 1, nums, k);
-    }
-
     public int subarraySum(int[] nums, int k) {
-        return helper(0, nums, k);
+        Map<Integer,Integer> mp= new HashMap<>();
+        mp.put(0,1);
+        int n=nums.length;
+        int prefixSum=0;
+        int count=0;
+
+        for(int i=0; i<n; i++){
+            prefixSum+=nums[i];
+            if(mp.containsKey(prefixSum-k)){
+                count+=mp.get(prefixSum-k);
+            }
+            mp.put(prefixSum,mp.getOrDefault(prefixSum,0)+1);
+        }
+        return count;
     }
 }
