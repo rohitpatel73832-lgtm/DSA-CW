@@ -1,37 +1,21 @@
 class Solution {
-    public int countSubstrings(String s) {
-        int n=s.length();
-        int[][] dp=new int[n][n];
+    public int expand(String s, int left, int right){
         int count=0;
-        for(int k=0;k<n;k++){
-            int i=0; 
-            int j=k;
-            while(j<n){
-                if(i==j){
-                    dp[i][j]=1;
-                    count++;
-                }else if(j==i+1){
-                    if(s.charAt(i)==s.charAt(j)){
-                        dp[i][j]=1;
-                        count++;
-                }
-                    }else{
-                        if(s.charAt(i)==s.charAt(j)){
-                            if(dp[i+1][j-1]==1){
-                                dp[i][j]=1;
-                                count++;
-                            }
-                        }
-                    }
-                    i++;
-                    j++;
-                
-            }
-            
-            
+
+        while(left>=0 && right<s.length() && s.charAt(left)==s.charAt(right)){
+            count++;
+            left--;
+            right++;
         }
         return count;
-       
     }
-     
+    public int countSubstrings(String s) {
+        int n=s.length();
+        int count=0;
+        for(int i=0; i<n; i++){
+            count+=expand(s,i,i);//for odd length palindrome
+            count+=expand(s,i,i+1);////for even length palindrome
+        }
+        return count;
+    }
 }
