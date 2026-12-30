@@ -9,6 +9,9 @@ class Solution {
             return;
         }
 
+        // skip
+        helper(candidates, target, st + 1, sum, adj, ans);
+        
         adj.add(candidates[st]);
         helper(candidates, target, st, sum + candidates[st], adj, ans);
 
@@ -16,8 +19,7 @@ class Solution {
         // backtrack
         adj.remove(adj.size() - 1);
 
-         // skip
-        helper(candidates, target, st + 1, sum, adj, ans);
+         
     }
     public List<List<Integer>> combinationSum(int[] candidates, int target) {
         List<List<Integer>> ans= new ArrayList<>();
